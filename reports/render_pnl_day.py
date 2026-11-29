@@ -2,9 +2,9 @@
 import json, base64, datetime, os, sys
 src=open("/home/user/kabsh-najd-operations/reports/render_pnl_images.py").read().split("import os\nos.makedirs")[0]
 exec(src)
-SCR2=SCR; DAY="2026-11-27"; DAY_AR="27 نوفمبر 2026"; RATE=0.25
+SCR2=SCR; DAY=sys.argv[1] if len(sys.argv)>1 else "2026-11-27"; DN=int(DAY[-2:]); DAY_AR=f"{DN} نوفمبر 2026"; RATE=0.25; COS=sys.argv[2].split(",") if len(sys.argv)>2 else ["hlalna","alraqi"]
 def build_day(co):
-    t=THEMES[co]; d=json.load(open(SCR2+f"day27_{co}.json")); p=d["pnl"]; a=d["amounts"]; pm=d["payment_methods"]; wa=d["whatsapp"]
+    t=THEMES[co]; d=json.load(open(SCR2+f"day{DN}_{co}.json")); p=d["pnl"]; a=d["amounts"]; pm=d["payment_methods"]; wa=d["whatsapp"]
     prod=f(a["products before discount tax"]); disc=f(a.get("discounts before tax")); shipc=f(a.get("shipping collected before tax")); shipd=f(a.get("shipping discount before tax")); wal=f(a.get("wallet before tax")); cod=f(a.get("cod reserve")); net=f(a["net revenue"])
     cogs=p["تكلفة البضاعة"]; inst=p["رسوم التقسيط"]; deliv=p["الشحن"]
     tabby=pm.get("tabby_installment",{}).get("installment_fees_sum",0); tamara=pm.get("tamara_installment",{}).get("installment_fees_sum",0)
@@ -39,5 +39,5 @@ def build_day(co):
     summ=f'<html><head><meta charset="utf-8"><style>{css(t)}</style></head><body><div class="hd"><div><h1>ملخص الربح والخسارة</h1><h2>{t["name"]} — {DAY_AR}</h2><p>{stamp}</p></div><img src="{logo}"></div>{big}<div class="cnt">{d["summary"].get("الطلبات المؤهلة")} طلبًا مؤهلاً</div><table class="items">{sitems}</table><div class="notes">{snh}</div></body></html>'
     return f'<html><head><meta charset="utf-8"><style>{css(t)}</style></head><body><div class="hd"><div><h1>تقرير الربح والخسارة اليومي</h1><h2>{t["name"]} — {DAY_AR}</h2><p>{stamp}</p></div><img src="{logo}"></div>{big}<table class="items"><tr><th style="text-align:right">البند</th><th>تفاصيل الاحتساب</th><th style="text-align:left">المبلغ بالريال</th></tr>{items}</table><div class="notes">{nh}</div></body></html>', summ, dict(net=net,cogs=cogs,inst=inst,deliv=deliv,wa=wacost,pre=pre)
 os.makedirs("/tmp/pnl_html",exist_ok=True)
-for co in ("hlalna","alraqi"):
-    h,sm,s=build_day(co); open(f"/tmp/pnl_html/{co}_day27.html","w").write(h); open(f"/tmp/pnl_html/{co}_day27_summary.html","w").write(sm); print(co,{k:round(v,2) for k,v in s.items()})
+for co in COS:
+    h,sm,s=build_day(co); open(f"/tmp/pnl_html/{co}_day{DN}.html","w").write(h); open(f"/tmp/pnl_html/{co}_day{DN}_summary.html","w").write(sm); print(co,{k:round(v,2) for k,v in s.items()})
