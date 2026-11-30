@@ -21,7 +21,8 @@ def load(co):
         dl=w.get("delivered"); wa=(dl*WA_RATE[co]) if dl is not None else None; wa_note=f"{dl} رسالة واصلة × 0.25" if dl is not None else "غير متاح"
     ov=SCR+f"adsover_{co}_{DN}.json"; adsv=json.load(open(ov)) if os.path.exists(ov) else None
     ads=sum(adsv.values()) if adsv else None
-    r=dict(ok=True,state=d["state"],net=f(d["amounts"]["net revenue"]),cogs=pn["تكلفة البضاعة"],inst=pn["رسوم التقسيط"] or 0,deliv=pn["الشحن"] or 0,orders=d["summary"].get("الطلبات المؤهلة"),
+    _net=f(d["amounts"]["net revenue"]); _cogs=alraqi_cost(DAY,_net,pn["تكلفة البضاعة"]) if co=="alraqi" else pn["تكلفة البضاعة"]
+    r=dict(ok=True,state=d["state"],net=_net,cogs=_cogs,inst=pn["رسوم التقسيط"] or 0,deliv=pn["الشحن"] or 0,orders=d["summary"].get("الطلبات المؤهلة"),
         wa=wa,wa_note=wa_note,op=OP[co],ads=ads,adsv=adsv,gaps=d.get("source_gaps") or [])
     if wa is None: r["ok_wa"]=False
     return r

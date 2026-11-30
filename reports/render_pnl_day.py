@@ -6,7 +6,7 @@ SCR2=SCR; DAY=sys.argv[1] if len(sys.argv)>1 else "2026-11-27"; DN=int(DAY[-2:])
 def build_day(co):
     t=THEMES[co]; d=json.load(open(SCR2+f"day{DN}_{co}.json")); p=d["pnl"]; a=d["amounts"]; pm=d["payment_methods"]; wa=d["whatsapp"]
     prod=f(a["products before discount tax"]); disc=f(a.get("discounts before tax")); shipc=f(a.get("shipping collected before tax")); shipd=f(a.get("shipping discount before tax")); wal=f(a.get("wallet before tax")); cod=f(a.get("cod reserve")); net=f(a["net revenue"])
-    cogs=p["تكلفة البضاعة"]; inst=p["رسوم التقسيط"]; deliv=p["الشحن"]
+    cogs=alraqi_cost(DAY,net,p["تكلفة البضاعة"]) if co=="alraqi" else p["تكلفة البضاعة"]; inst=p["رسوم التقسيط"]; deliv=p["الشحن"]
     tabby=pm.get("tabby_installment",{}).get("installment_fees_sum",0); tamara=pm.get("tamara_installment",{}).get("installment_fees_sum",0)
     wamsg=wa["delivered"]; wacost=wamsg*RATE
     pre=net-cogs-inst-deliv-wacost
@@ -16,7 +16,7 @@ def build_day(co):
     if co=="hlalna":
         L+= [("الشحن المحصل","رسوم الشحن قبل الضريبة",shipc-shipd,""),("المحفظة","خصم إداري وفق نموذج جود",-wal,""),("مخصص الدفع عند الاستلام","تقدير وفق النموذج الإداري",-cod,""),("فروقات مطابقة الإيراد","فرق بين نموذج جود والبنود أعلاه",net-(prod-disc+shipc-shipd-wal-cod),"")]
     L.append(("صافي الإيرادات الإدارية","اليوم",net,"hl"))
-    L.append(("المنتج والتغليف والهدر","71% من أساس المنتج وفق نموذج جود" if co=="hlalna" else "تكلفة المنتج المرجعية + هدر وتغليف (سياسة الراقي)",-cogs,""))
+    L.append(("المنتج والتغليف والهدر","71% من أساس المنتج وفق نموذج جود" if co=="hlalna" else ("80% من صافي الإيراد (سياسة الراقي الجديدة)" if DAY>=ALRAQI_COST_FROM else "تكلفة المنتج المرجعية + هدر وتغليف (سياسة الراقي)"),-cogs,""))
     L+= [("عمولة تابي","وفق النموذج المعتمد",-tabby,""),("عمولة تمارا","وفق النموذج المعتمد",-tamara,""),("إجمالي عمولات التقسيط","توضيحي: لا يخصم مرة ثانية",-inst,"hl")]
     PL=(("إعلانات جوجل","google_ads"),("إعلانات ميتا","meta"),("إعلانات سناب","snap"),("إعلانات تيك توك","tiktok"))
     if adsv: ad_rows="".join(f'<tr><td>{lab}</td><td>أرقامك المرسلة (ريال)</td><td class="neg">{fmt(-adsv[k])}</td></tr>' for lab,k in PL)+f'<tr class="hl"><td>إجمالي الإعلانات</td><td>توضيحي: مخصوم من الربح</td><td class="neg">{fmt(-adtot)}</td></tr>'

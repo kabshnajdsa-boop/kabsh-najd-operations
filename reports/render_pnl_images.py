@@ -1,9 +1,12 @@
 """Renders monthly P&L (+summary) images for alraqi and hlalna in the Kabsh report layout. Data: Joud finance.pnl.daily (full_<co>.json)."""
-import json, base64, datetime, sys
+import json, base64, datetime, sys, os
 SCR="/tmp/claude-0/-home-user-kabsh-najd-operations/ed4d844e-41fc-50e8-b945-b9c23bf14713/scratchpad/"
 OUT="/home/user/kabsh-najd-operations/reports/"
 DAYS=[f"2026-11-{i:02d}" for i in range(1,21)]
 WA_MSGS={"alraqi":9700,"hlalna":18600}; WA_RATE=0.25; WA={k:v*WA_RATE for k,v in WA_MSGS.items()}  # Meta WhatsApp Manager insights (Marketing Messages API) 1-20 Nov, delivered; rounded to 0.1K
+# --- standing cost policy (owner decision, 30 Nov 2026): Alraqi product cost = 80% of net revenue (after discount, before VAT) from ALRAQI_COST_FROM; before that date the Joud reference-cost model applies ---
+ALRAQI_COST_RATE=0.80; ALRAQI_COST_FROM=os.environ.get("PNL_ALRAQI_FROM","2026-11-30")
+def alraqi_cost(day,net,joud_cost): return round(net*ALRAQI_COST_RATE,2) if day>=ALRAQI_COST_FROM else joud_cost
 PROV=[("google_ads","إعلانات جوجل"),("meta","إعلانات ميتا"),("snap","إعلانات سناب"),("tiktok","إعلانات تيك توك")]
 f=lambda x:float(x) if x not in (None,"") else 0.0
 def fmt(x,sign=False):
