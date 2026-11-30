@@ -68,14 +68,17 @@ now=datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3); st
 logos="".join(f'<img src="data:image/png;base64,{base64.b64encode(open(LOGO[c],"rb").read()).decode()}">' for c in ("kabsh","alraqi","hlalna"))
 if net_t is not None: bigl,bigv,sub="إجمالي الربح الإداري التقديري للشركة",net_t,f"بعد خصم الإعلانات — قبلها: {fmt(pre_t)}"
 else:
-    bigl="إجمالي الربح قبل الإعلانات"+(f" ({'، '.join(NAME[c] for c in avail)} فقط)" if miss else ""); bigv=pre_t; sub="الربح الإداري الصافي غير متاح (إنفاق الإعلانات ناقص)"
+    bigl="إجمالي الربح قبل الإعلانات"+(f" ({'، '.join(NAME[c] for c in avail)} فقط)" if miss else ""); bigv=pre_t
+    wa_ads=[c for c in avail if D[c]["ads"] is not None]; no_ads=[NAME[c] for c in avail if D[c]["ads"] is None]
+    if wa_ads and no_ads: sub=f"بعد الإعلانات ({'، '.join(NAME[c] for c in wa_ads)}): {fmt(sum(net(D[c]) for c in wa_ads))} — إعلانات {'، '.join(no_ads)} غير متاحة، فالصافي الشامل غير متاح"
+    else: sub="الربح الإداري الصافي غير متاح (إنفاق الإعلانات ناقص)"
 if bigv is None: bigv=sum(pre(D[c]) for c in avail if pre(D[c]) is not None)
 big=f'<div class="big" style="background:#E3CF98"><div class="l">{bigl}</div><div class="v" style="direction:ltr;color:{"#B3261E" if bigv<0 else "#1B1B1F"}">{fmt(bigv)}</div><div style="font-size:14px;margin-top:6px;color:#555">{sub}</div></div>'
 def stat(c):
     r=D[c]
     if r is None: return "لا ملف بيانات"
     if not r["ok"]: return f"التقرير قيد التجهيز في جود ({r['state']}) — غير محتسب"
-    return f"{r['state']}" + (" — الإعلانات من لقطات المنصات" if r["adsv"] else " — الإعلانات غير متاحة في جود")
+    return f"{r['state']}" + (" — الإعلانات من الأرقام المرسلة منك" if r["adsv"] else " — الإعلانات غير متاحة في جود")
 notes=[f"اليوم: {DAY_AR} بتوقيت الرياض. المصدر: تقارير جود اليومية (finance.pnl.daily + whatsapp.campaigns.daily).",
  "حالة المصادر: "+"، ".join(f"{NAME[c]}: {stat(c)}" for c in NAME)+".",
  "كبش نجد: مصاريف تشغيل 14,576 (تقدير معتمد) وواتساب 0.19 للرسالة كما في تقرير كبش نجد؛ الراقي وحلالنا بلا تشغيل وواتساب بسعر 0.25 على الرسائل الواصلة. فالمقارنة غير متكافئة في التشغيل.",
