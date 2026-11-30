@@ -5,7 +5,7 @@ import json, base64, datetime, os, sys
 src=open("/home/user/kabsh-najd-operations/reports/render_pnl_images.py").read().split("import os\nos.makedirs")[0]
 exec(src)
 DAY=sys.argv[1] if len(sys.argv)>1 else "2026-11-29"; DN=int(DAY[-2:]); DAY_AR=f"{DN} نوفمبر 2026"
-NAME={"kabsh":"كبش نجد","alraqi":"الراقي","hlalna":"حلالنا"}; WA_RATE={"kabsh":0.19,"alraqi":0.25,"hlalna":0.25}; OP={"kabsh":14576.0,"alraqi":0.0,"hlalna":0.0}
+NAME={"kabsh":"كبش نجد","alraqi":"الراقي","hlalna":"حلالنا"}; WA_RATE={"kabsh":0.25,"alraqi":0.25,"hlalna":0.25}; OP={"kabsh":14576.0,"alraqi":0.0,"hlalna":0.0}
 HEADC={"kabsh":("#9B1C20","#F4E3C0"),"alraqi":("#111111","#C5A04A"),"hlalna":("#5B2A12","#F6E9D3")}
 LOGO={"kabsh":"/tmp/hlb/kabsh_logo.png","alraqi":"/tmp/hlb/arlogo.png","hlalna":"/tmp/hlb/og.png"}
 def load(co):
@@ -14,7 +14,9 @@ def load(co):
     d=json.load(open(p))
     if not d.get("pnl"): return dict(ok=False,state=d.get("state"),notes=d.get("source_gaps"))
     pn=d["pnl"]; w=d.get("whatsapp") or {}
-    if co=="kabsh": wa=pn.get("واتساب") or 0; wa_note="تقدير جود (0.19 للرسالة) — غير مؤكد"
+    wo=SCR+f"waover_{co}_{DN}.json"
+    if co=="kabsh" and os.path.exists(wo): wa=json.load(open(wo))["delivered"]*WA_RATE[co]; wa_note="6238 رسالة واصلة × 0.25"
+    elif co=="kabsh": wa=pn.get("واتساب") or 0; wa_note="تقدير جود (0.19 للرسالة) — غير مؤكد"
     else:
         dl=w.get("delivered"); wa=(dl*WA_RATE[co]) if dl is not None else None; wa_note=f"{dl} رسالة واصلة × 0.25" if dl is not None else "غير متاح"
     ov=SCR+f"adsover_{co}_{DN}.json"; adsv=json.load(open(ov)) if os.path.exists(ov) else None
@@ -81,7 +83,7 @@ def stat(c):
     return f"{r['state']}" + (" — الإعلانات من الأرقام المرسلة منك" if r["adsv"] else " — الإعلانات غير متاحة في جود")
 notes=[f"اليوم: {DAY_AR} بتوقيت الرياض. المصدر: تقارير جود اليومية (finance.pnl.daily + whatsapp.campaigns.daily).",
  "حالة المصادر: "+"، ".join(f"{NAME[c]}: {stat(c)}" for c in NAME)+".",
- "كبش نجد: مصاريف تشغيل 14,576 (تقدير معتمد) وواتساب 0.19 للرسالة كما في تقرير كبش نجد؛ الراقي وحلالنا بلا تشغيل وواتساب بسعر 0.25 على الرسائل الواصلة. فالمقارنة غير متكافئة في التشغيل.",
+ "كبش نجد: مصاريف تشغيل 14,576 (تقدير معتمد)؛ الراقي وحلالنا بلا تشغيل، فالمقارنة غير متكافئة في هذا البند. واتساب بسعر 0.25 على الرسائل الواصلة لكل المتاجر. إعلانات كبش نجد من تقريرك المرسل.",
  "القيم غير المتاحة لا تُعدّ أصفارًا. * = إجمالي لا يشمل متجرًا واحدًا أو أكثر.","تقرير إداري تقديري وليس إقفالًا محاسبيًا."]
 nh="".join(f"<p>{n}</p>" for n in notes)
 H=lambda title:f'<div class="hd"><div><h1>{title}</h1><h2>كبش نجد + الراقي + حلالنا — {DAY_AR}</h2><p>{stamp}</p></div><div style="display:flex">{logos}</div></div>'
