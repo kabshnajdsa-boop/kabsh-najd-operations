@@ -4,22 +4,22 @@ Optional ad overrides: scratchpad/adsover_<co>_<DD>.json {google_ads, meta, snap
 import json, base64, datetime, os, sys
 src=open("/home/user/kabsh-najd-operations/reports/render_pnl_images.py").read().split("import os\nos.makedirs")[0]
 exec(src)
-DAY=sys.argv[1] if len(sys.argv)>1 else "2026-11-29"; DN=int(DAY[-2:]); DAY_AR=f"{DN} نوفمبر 2026"
+DAY=sys.argv[1] if len(sys.argv)>1 else "2026-11-29"; DN=int(DAY[-2:]); MON=int(DAY[5:7]); MN={11:"نوفمبر",12:"ديسمبر"}.get(MON,str(MON)); DAY_AR=f"{DN} {MN} {DAY[:4]}"; TAG=DAY.replace("-","") if MON!=11 else str(DN)
 NAME={"kabsh":"كبش نجد","alraqi":"الراقي","hlalna":"حلالنا"}; WA_RATE={"kabsh":0.25,"alraqi":0.25,"hlalna":0.25}; OP={"kabsh":14576.0,"alraqi":0.0,"hlalna":0.0}
 HEADC={"kabsh":("#9B1C20","#F4E3C0"),"alraqi":("#111111","#C5A04A"),"hlalna":("#5B2A12","#F6E9D3")}
 LOGO={"kabsh":"/tmp/hlb/kabsh_logo.png","alraqi":"/tmp/hlb/arlogo.png","hlalna":"/tmp/hlb/og.png"}
 def load(co):
-    p=SCR+f"day{DN}_{co}.json"
+    p=SCR+f"day{TAG}_{co}.json"
     if not os.path.exists(p): return None
     d=json.load(open(p))
     if not d.get("pnl"): return dict(ok=False,state=d.get("state"),notes=d.get("source_gaps"))
     pn=d["pnl"]; w=d.get("whatsapp") or {}
-    wo=SCR+f"waover_{co}_{DN}.json"
-    if co=="kabsh" and os.path.exists(wo): wa=json.load(open(wo))["delivered"]*WA_RATE[co]; wa_note="6238 رسالة واصلة × 0.25"
+    wo=SCR+f"waover_{co}_{TAG}.json"
+    if co=="kabsh" and os.path.exists(wo): wa=json.load(open(wo))["delivered"]*WA_RATE[co]; wa_note=f"{json.load(open(wo))['delivered']} رسالة واصلة × 0.25"
     elif co=="kabsh": wa=pn.get("واتساب") or 0; wa_note="تقدير جود (0.19 للرسالة) — غير مؤكد"
     else:
         dl=w.get("delivered"); wa=(dl*WA_RATE[co]) if dl is not None else None; wa_note=f"{dl} رسالة واصلة × 0.25" if dl is not None else "غير متاح"
-    ov=SCR+f"adsover_{co}_{DN}.json"; adsv=json.load(open(ov)) if os.path.exists(ov) else None
+    ov=SCR+f"adsover_{co}_{TAG}.json"; adsv=json.load(open(ov)) if os.path.exists(ov) else None
     ads=sum(adsv.values()) if adsv else None
     _net=f(d["amounts"]["net revenue"]); _cogs=alraqi_cost(DAY,_net,pn["تكلفة البضاعة"]) if co=="alraqi" else pn["تكلفة البضاعة"]
     r=dict(ok=True,state=d["state"],net=_net,cogs=_cogs,inst=pn["رسوم التقسيط"] or 0,deliv=pn["الشحن"] or 0,orders=d["summary"].get("الطلبات المؤهلة"),
@@ -67,7 +67,7 @@ t=dict(THEMES["alraqi"]); t.update(bg="#EFE9DD",head="#1B1B1F",headtxt="#C9A24B"
 extra=f""".hd img{{height:64px;margin-right:6px}}.m td{{padding:11px 10px;font-size:14px;text-align:center;direction:ltr}}.m td:first-child{{text-align:right;font-weight:700;direction:rtl}}
 .m tr:nth-child(odd) td{{background:{t['alt']}}}.m tr:nth-child(even) td{{background:{t['alt2']}}}.m tr.hl td{{background:{t['hl']}!important}}.m tr.fin td{{background:#1B1B1F!important;color:#C9A24B!important;font-size:16px;font-weight:800}}
 .m td.neg{{color:{t['neg']}}}.m tr.fin td.neg{{color:#ff9d93!important}}.m th{{font-size:14px;padding:11px 8px}}body{{width:760px}}"""
-now=datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3); stamp=f"الاستخراج: {now.day} نوفمبر 2026 | {now:%H:%M} بتوقيت السعودية"
+now=datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3); stamp=f"الاستخراج: {now.day} {({11:"نوفمبر",12:"ديسمبر"}.get(now.month,now.month))} {now.year} | {now:%H:%M} بتوقيت السعودية"
 logos="".join(f'<img src="data:image/png;base64,{base64.b64encode(open(LOGO[c],"rb").read()).decode()}">' for c in ("kabsh","alraqi","hlalna"))
 if net_t is not None: bigl,bigv,sub="إجمالي الربح الإداري التقديري للشركة",net_t,f"بعد خصم الإعلانات — قبلها: {fmt(pre_t)}"
 else:
