@@ -20,10 +20,10 @@ def load(co):
     else:
         dl=w.get("delivered"); wa=(dl*WA_RATE[co]) if dl is not None else None; wa_note=f"{dl} رسالة واصلة × 0.25" if dl is not None else "غير متاح"
     ov=SCR+f"adsover_{co}_{TAG}.json"; adsv=json.load(open(ov)) if os.path.exists(ov) else None
-    ads=sum(adsv.values()) if adsv else None
+    adsrc=adsv.pop('_source',None) if adsv else None; ads=sum(adsv.values()) if adsv else None
     _net=f(d["amounts"]["net revenue"]); _cogs=alraqi_cost(DAY,_net,pn["تكلفة البضاعة"]) if co=="alraqi" else pn["تكلفة البضاعة"]
     r=dict(ok=True,state=d["state"],net=_net,cogs=_cogs,inst=pn["رسوم التقسيط"] or 0,deliv=pn["الشحن"] or 0,orders=d["summary"].get("الطلبات المؤهلة"),
-        wa=wa,wa_note=wa_note,op=OP[co],ads=ads,adsv=adsv,gaps=d.get("source_gaps") or [])
+        wa=wa,wa_note=wa_note,op=OP[co],ads=ads,adsv=adsv,adsrc=adsrc,gaps=d.get("source_gaps") or [])
     if wa is None: r["ok_wa"]=False
     return r
 D={co:load(co) for co in NAME}
@@ -81,10 +81,10 @@ def stat(c):
     r=D[c]
     if r is None: return "لا ملف بيانات"
     if not r["ok"]: return f"التقرير قيد التجهيز في جود ({r['state']}) — غير محتسب"
-    return f"{r['state']}" + (" — الإعلانات من الأرقام المرسلة منك" if r["adsv"] else " — الإعلانات غير متاحة في جود")
+    return f"{r['state']}" + (" — الإعلانات من جود المباشر" if r.get("adsrc") else " — الإعلانات من الأرقام المرسلة منك" if r["adsv"] else " — الإعلانات غير متاحة في جود")
 notes=[f"اليوم: {DAY_AR} بتوقيت الرياض. المصدر: تقارير جود اليومية (finance.pnl.daily + whatsapp.campaigns.daily).",
  "حالة المصادر: "+"، ".join(f"{NAME[c]}: {stat(c)}" for c in NAME)+".",
- "كبش نجد: مصاريف تشغيل 14,576 (تقدير معتمد)؛ الراقي وحلالنا بلا تشغيل، فالمقارنة غير متكافئة في هذا البند. واتساب بسعر 0.25 على الرسائل الواصلة لكل المتاجر. إعلانات كبش نجد من تقريرك المرسل.",
+ "كبش نجد: مصاريف تشغيل 14,576 (تقدير معتمد)؛ الراقي وحلالنا بلا تشغيل، فالمقارنة غير متكافئة في هذا البند. واتساب بسعر 0.25 على الرسائل الواصلة لكل المتاجر."+(" الإعلانات من اتصال جود المباشر بالمنصات (joud-direct-marketing-v1)، الدولار × 3.75." if any((D[c] or {}).get("adsrc") for c in NAME) else " إعلانات كبش نجد من تقريرك المرسل.")+"",
  "القيم غير المتاحة لا تُعدّ أصفارًا. * = إجمالي لا يشمل متجرًا واحدًا أو أكثر.","تقرير إداري تقديري وليس إقفالًا محاسبيًا."]
 nh="".join(f"<p>{n}</p>" for n in notes)
 H=lambda title:f'<div class="hd"><div><h1>{title}</h1><h2>كبش نجد + الراقي + حلالنا — {DAY_AR}</h2><p>{stamp}</p></div><div style="display:flex">{logos}</div></div>'
