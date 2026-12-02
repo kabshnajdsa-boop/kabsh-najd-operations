@@ -10,7 +10,7 @@ def build_day(co):
     tabby=pm.get("tabby_installment",{}).get("installment_fees_sum",0); tamara=pm.get("tamara_installment",{}).get("installment_fees_sum",0)
     wamsg=wa["delivered"]; wacost=wamsg*RATE
     pre=net-cogs-inst-deliv-wacost
-    ov=SCR2+f"adsover_{co}_{TAG}.json"; adsv=json.load(open(ov)) if os.path.exists(ov) else None
+    ov=SCR2+f"adsover_{co}_{TAG}.json"; adsv=json.load(open(ov)) if os.path.exists(ov) else None; adsrc=adsv.pop("_source",None) if adsv else None
     adtot=sum(adsv.values()) if adsv else None; res=(pre-adtot) if adsv else None
     L=[("مبيعات المنتجات","قبل الخصومات والضريبة",prod,""),("الكوبونات والعروض","خصومات قبل الضريبة",-disc,"")]
     if co=="hlalna":
@@ -19,9 +19,9 @@ def build_day(co):
     L.append(("المنتج والتغليف والهدر","71% من أساس المنتج وفق نموذج جود" if co=="hlalna" else ("80% من صافي الإيراد (سياسة الراقي الجديدة)" if DAY>=ALRAQI_COST_FROM else "تكلفة المنتج المرجعية + هدر وتغليف (سياسة الراقي)"),-cogs,""))
     L+= [("عمولة تابي","وفق النموذج المعتمد",-tabby,""),("عمولة تمارا","وفق النموذج المعتمد",-tamara,""),("إجمالي عمولات التقسيط","توضيحي: لا يخصم مرة ثانية",-inst,"hl")]
     PL=(("إعلانات جوجل","google_ads"),("إعلانات ميتا","meta"),("إعلانات سناب","snap"),("إعلانات تيك توك","tiktok"))
-    if adsv: ad_rows="".join(f'<tr><td>{lab}</td><td>أرقامك المرسلة (ريال)</td><td class="neg">{fmt(-adsv[k])}</td></tr>' for lab,k in PL)+f'<tr class="hl"><td>إجمالي الإعلانات</td><td>توضيحي: مخصوم من الربح</td><td class="neg">{fmt(-adtot)}</td></tr>'
+    if adsv: ad_rows="".join(f'<tr><td>{lab}</td><td>{"جود: قراءة المنصة المباشرة (ريال)" if adsrc else "أرقامك المرسلة (ريال)"}</td><td class="neg">{fmt(-adsv[k])}</td></tr>' for lab,k in PL)+f'<tr class="hl"><td>إجمالي الإعلانات</td><td>توضيحي: مخصوم من الربح</td><td class="neg">{fmt(-adtot)}</td></tr>'
     else: ad_rows="".join(f'<tr><td>{lab}</td><td>غير متاح في جود</td><td style="color:#999">غير متاح</td></tr>' for lab,k in PL)
-    L2=[("رسائل حملات واتساب",f"كرزون عبر جود: {wamsg} رسالة واصلة × 0.25",-wacost,""),("مصاريف التوصيل","وفق سياسة جود (25 ريال للطلب المؤهل)" if co=="hlalna" else "وفق سياسة الراقي",-deliv,""),("الربح قبل الإعلانات","بدون الإعلانات (غير متاحة)",pre,"hl")]
+    L2=[("رسائل حملات واتساب",f"كرزون عبر جود: {wamsg} رسالة واصلة × 0.25",-wacost,""),("مصاريف التوصيل","وفق سياسة جود (25 ريال للطلب المؤهل)" if co=="hlalna" else "وفق سياسة الراقي",-deliv,""),("الربح قبل الإعلانات","قبل خصم الإعلانات" if adsv else "بدون الإعلانات (غير متاحة)",pre,"hl")]
     def tr(l,dd,v,k):
         c="neg" if v<-0.004 else ("pos" if l in("مبيعات المنتجات","الشحن المحصل","الربح قبل الإعلانات") else "")
         return f'<tr class="{k}"><td>{l}</td><td>{dd}</td><td class="{c}">{fmt(v)}</td></tr>'
@@ -30,7 +30,7 @@ def build_day(co):
     MNOW={11:"نوفمبر",12:"ديسمبر"}.get(now.month,str(now.month)); stamp=f"الاستخراج: {now.day} {MNOW} {now.year} | {now:%H:%M} بتوقيت السعودية"
     logo="data:image/png;base64,"+base64.b64encode(open(t["logo"],"rb").read()).decode()
     notes=[f"اليوم: {DAY_AR} بتوقيت الرياض. المصدر: تقرير جود اليومي (finance.pnl.daily) لـ{t['name']} — حالة التقرير: {'مكتمل' if d['state']=='complete' else 'جزئي'}، {d['summary'].get('الطلبات المؤهلة')} طلبًا مؤهلاً.",
-      ("إنفاق الإعلانات من الأرقام التي أرسلتها (جوجل وميتا وسناب وتيك توك، بالريال، ليوم "+DAY_AR+")؛ غير متوفر في جود." if adsv else "إنفاق الإعلانات (جوجل وميتا وسناب وتيك توك) غير متوفر في جود لهذا اليوم، لذلك لا يُحسب صافي الربح ولا يُعدّ الإنفاق صفرًا. الرقم المعروض هو الربح قبل الإعلانات."),
+      ((f"إنفاق الإعلانات (جوجل وميتا وسناب وتيك توك، بالريال، ليوم {DAY_AR}) من {adsrc}؛ الدولار × 3.75." if adsrc else "إنفاق الإعلانات من الأرقام التي أرسلتها (جوجل وميتا وسناب وتيك توك، بالريال، ليوم "+DAY_AR+")؛ غير متوفر في جود.") if adsv else "إنفاق الإعلانات (جوجل وميتا وسناب وتيك توك) غير متوفر في جود لهذا اليوم، لذلك لا يُحسب صافي الربح ولا يُعدّ الإنفاق صفرًا. الرقم المعروض هو الربح قبل الإعلانات."),
       f"رسائل واتساب: {wamsg} واصلة من {wa['sent']} مرسلة (سجل كرزون اليومي) بسعر 0.25"+(" — السجل غير مكتمل لهذا اليوم." if co=="alraqi" else "."),
       "لا تشمل مصاريف التشغيل (غير مطبقة على "+t['name']+").",
       ("طلب واحد من الطلبات غير مؤهل بعد (بنود الفاتورة ناقصة)." if co=="alraqi" else ""),"تقرير إداري تقديري وليس إقفالًا محاسبيًا."]
