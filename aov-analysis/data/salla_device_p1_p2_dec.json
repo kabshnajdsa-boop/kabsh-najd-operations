@@ -1,0 +1,3 @@
+{"source":"joud-salla-full-v1/reports_sales_by dimension=device","observed_at":"2026-12-05T12:38:50Z",
+ "p1":{"range":["2026-11-28","2026-12-02"],"rows":[["api",253,209719.75],["website",256,198280.49],["app",194,152118.64],["manual",181,130391.56],["mahly",1,488.48]]},
+ "p2":{"range":["2026-12-03","2026-12-05 (partial to 15:38 Riyadh)"],"rows":[["website",81,60307.91],["api",77,60042.39],["app",66,45166.39],["manual",68,44370.88],["mahly",2,1852.14]]}}

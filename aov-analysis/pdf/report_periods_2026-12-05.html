@@ -1,0 +1,212 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أسباب انخفاض متوسط الطلب — 28 نوفمبر–5 ديسمبر — كبش نجد</title>
+<link rel="stylesheet" href="fonts/local.css"><style>
+  :root{
+    --red:#8B1E1E; --red-2:#A82B2B; --ink:#1F1A17; --muted:#6B625C; --line:#E7DED3;
+    --cream:#FBF6EF; --cream-2:#F4EBDD; --green:#2F6B3F; --amber:#B7791F;
+  }
+  @page{ size:A4; margin:11mm 12mm 11mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:#fff; }
+  body{ font-family:"IBM Plex Sans Arabic", sans-serif; color:var(--ink); font-size:9.6pt; line-height:1.5; }
+  h1,h2,h3{ margin:0; line-height:1.3; }
+  h2{ font-size:13.5pt; color:var(--red); margin:0 0 8px; padding-bottom:6px; border-bottom:2px solid var(--red); }
+  h3{ font-size:11.5pt; margin:0 0 4px; }
+  p{ margin:0 0 8px; }
+  .page{ page-break-after:always; }
+  .page:last-child{ page-break-after:auto; }
+  .muted{ color:var(--muted); }
+  .num{ font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:isolate; display:inline-block; }
+  td.num{ display:table-cell; direction:rtl; unicode-bidi:normal; }
+
+  /* cover */
+  .cover-band{ background:var(--red); color:#fff; border-radius:10px; padding:16px 20px; margin-bottom:12px; }
+  .cover-band .kicker{ font-size:10pt; opacity:.85; }
+  .cover-band h1{ font-size:24pt; margin:4px 0 6px; }
+  .cover-band .sub{ font-size:11pt; opacity:.92; }
+  .meta{ display:flex; gap:18px; font-size:9pt; color:var(--muted); margin:-6px 0 14px; flex-wrap:wrap; }
+
+  .kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+  .kpi{ background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .kpi .l{ font-size:8.5pt; color:var(--muted); }
+  .kpi .v{ font-size:17pt; font-weight:700; }
+  .kpi .d{ font-size:8.5pt; }
+  .kpi.hl{ background:var(--red); color:#fff; border-color:var(--red); }
+  .kpi.hl .l,.kpi.hl .d{ color:#fff; opacity:.9; }
+
+  .callout{ background:var(--cream-2); border-right:4px solid var(--red); border-radius:6px; padding:8px 12px; margin:8px 0; }
+  .callout b{ color:var(--red); }
+
+  ul.tight{ margin:4px 0 8px; padding-right:18px; }
+  ul.tight li{ margin-bottom:3px; }
+
+  table{ width:100%; border-collapse:collapse; font-size:9.3pt; margin:6px 0 10px; }
+  th{ background:var(--red); color:#fff; font-weight:600; text-align:right; padding:6px 8px; }
+  td{ padding:4px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:nth-child(even) td{ background:#FDFBF8; }
+  td.n, th.n{ text-align:left; }
+  .neg{ color:var(--red); font-weight:600; }
+  .pos{ color:var(--green); font-weight:600; }
+
+  /* bridge chart */
+  .bridge{ margin:6px 0 4px; }
+  .brow{ display:grid; grid-template-columns:170px 1fr 60px; align-items:center; gap:8px; margin:3px 0; font-size:9.3pt; }
+  .track{ position:relative; height:18px; background:#F6F1EA; border-radius:3px; }
+  .bar{ position:absolute; top:0; height:18px; border-radius:3px; }
+  .bar.base{ background:#8E8379; }
+  .bar.up{ background:var(--green); }
+  .bar.up.lo{ background:#9CC3A6; }
+  .bar.total{ background:var(--red); }
+  .tick{ position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--red); }
+  .axis{ display:grid; grid-template-columns:170px 1fr 60px; gap:8px; font-size:8pt; color:var(--muted); }
+  .axis .scale{ position:relative; height:12px; }
+  .axis .scale span{ position:absolute; transform:translateX(50%); }
+
+  /* rec cards */
+  .rec{ border:1px solid var(--line); border-radius:8px; padding:7px 10px 5px; margin-bottom:6px; page-break-inside:avoid; }
+  .rec .hd{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:4px; }
+  .rec .no{ background:var(--red); color:#fff; border-radius:50%; width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:10pt; flex:none; margin-left:8px; }
+  .rec .title{ display:flex; align-items:center; font-weight:700; font-size:11.3pt; }
+  .tags{ display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end; }
+  .tag{ font-size:8pt; border-radius:20px; padding:1px 8px; border:1px solid var(--line); background:var(--cream); white-space:nowrap; }
+  .tag.imp{ background:#EAF3EC; border-color:#CFE3D4; color:var(--green); font-weight:600; }
+  .tag.conf-h{ background:#EAF3EC; color:var(--green); border-color:#CFE3D4; }
+  .tag.conf-m{ background:#FFF6E6; color:var(--amber); border-color:#F2DDB5; }
+  .tag.conf-l{ background:#F7ECEC; color:var(--red); border-color:#EBCACA; }
+  .rec .grid{ display:grid; grid-template-columns:1fr 1fr; gap:2px 14px; font-size:8.9pt; }
+  .rec .grid div b{ color:var(--muted); font-weight:600; }
+  .rec .full{ grid-column:1 / -1; }
+
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .box{ border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:#fff; }
+  .box h3{ color:var(--red); }
+
+  .timeline{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .phase{ background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:9.3pt; }
+  .phase .w{ font-weight:700; color:var(--red); margin-bottom:4px; }
+
+  .foot{ font-size:8pt; color:var(--muted); border-top:1px solid var(--line); padding-top:6px; margin-top:10px; }
+  .daybars .brow{ grid-template-columns:150px 1fr 60px; }
+  .p2{ font-size:9pt; line-height:1.4; } .p2 table{ font-size:8.6pt; margin:4px 0 6px; } .p2 td{ padding:3px 7px; } .p2 h2{ font-size:12.5pt; margin-bottom:5px; } .p2 p{ margin-bottom:5px; }
+  .ok{ color:#2F6B3F; font-weight:700; }
+</style></head><body>
+
+<section class="page">
+  <div class="cover-band">
+    <div class="kicker">كبش نجد · تقرير تحليلي</div>
+    <h1>أسباب انخفاض متوسط الطلب: 28 نوفمبر–2 ديسمبر مقابل 3–5 ديسمبر</h1>
+    <div class="sub">1,439 طلبًا مسحوبة كاملة من سلة عبر جود (8 أيام). يوم 5 ديسمبر جزئي حتى الساعة 15:38 بتوقيت الرياض.</div>
+  </div>
+  <div class="meta"><span>استخراج البيانات: 5 ديسمبر 2026، الساعة 15:38 بتوقيت الرياض</span><span>المصدر: سلة (قائمة الطلبات كاملة، التقرير اليومي، تقرير القنوات)</span></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">الفترة 1: 28 نوفمبر–2 ديسمبر</div><div class="v"><span class="num" dir="ltr" style="unicode-bidi:isolate">777</span></div><div class="d"><span class="num" dir="ltr" style="unicode-bidi:isolate">932</span> طلبًا مؤهلًا · 5 أيام</div></div>
+    <div class="kpi"><div class="l">الفترة 2: 3–5 ديسمبر</div><div class="v"><span class="num" dir="ltr" style="unicode-bidi:isolate">714</span></div><div class="d"><span class="num" dir="ltr" style="unicode-bidi:isolate">353</span> طلبًا مؤهلًا · يوم 5 جزئي</div></div>
+    <div class="kpi"><div class="l">الانخفاض</div><div class="v"><span class="num" dir="ltr" style="unicode-bidi:isolate">−63</span></div><div class="d">ريالًا لكل طلب (<span class="num" dir="ltr" style="unicode-bidi:isolate">−8%</span>)</div></div>
+    <div class="kpi hl"><div class="l">الفجوة إلى 800</div><div class="v"><span class="num" dir="ltr" style="unicode-bidi:isolate">+86</span></div><div class="d">ريالًا لكل طلب</div></div>
+  </div>
+
+  <h2>متوسط الطلب يومًا بيوم</h2>
+  <p class="muted" style="font-size:9pt">كل الطلبات المؤهلة (دون الملغي وبانتظار الدفع). الخط الأحمر يمثّل هدف 800.</p>
+  <div class="bridge daybars"><div class="brow"><div>28 نوفمبر (السبت)</div><div class="track"><div class="bar up" style="right:0;width:61.94999999999999%"></div><div class="tick" style="right:75%"></div></div><div><span class="num" dir="ltr" style="unicode-bidi:isolate">774</span></div></div><div class="brow"><div>29 نوفمبر (الأحد)</div><div class="track"><div class="bar up" style="right:0;width:56.85000000000002%"></div><div class="tick" style="right:75%"></div></div><div><span class="num" dir="ltr" style="unicode-bidi:isolate">764</span></div></div><div class="brow"><div>30 نوفمبر (الإثنين)</div><div class="track"><div class="bar up" style="right:0;width:61.69999999999999%"></div><div class="tick" style="right:75%"></div></div><div><span class="num" dir="ltr" style="unicode-bidi:isolate">773</span></div></div><div class="brow"><div>1 ديسمبر (الثلاثاء)</div><div class="track"><div class="bar up" style="right:0;width:67.60000000000002%"></div><div class="tick" style="right:75%"></div></div><div><span class="num" dir="ltr" style="unicode-bidi:isolate">785</span></div></div><div class="brow"><div>2 ديسمبر (الأربعاء)</div><div class="track"><div class="bar up" style="right:0;width:67.19999999999999%"></div><div class="tick" style="right:75%"></div></div><div><span class="num" dir="ltr" style="unicode-bidi:isolate">784</span></div></div><div class="brow"><div>3 ديسمبر (الخميس)</div><div class="track"><div class="bar total" style="right:0;width:39.69999999999999%"></div><div class="tick" style="right:75%"></div></div><div><span class="num" dir="ltr" style="unicode-bidi:isolate">729</span></div></div><div class="brow"><div>4 ديسمبر (الجمعة)</div><div class="track"><div class="bar total" style="right:0;width:28.30000000000001%"></div><div class="tick" style="right:75%"></div></div><div><span class="num" dir="ltr" style="unicode-bidi:isolate">707</span></div></div><div class="brow"><div>5 ديسمبر حتى 15:38</div><div class="track"><div class="bar total" style="right:0;width:20.899999999999977%"></div><div class="tick" style="right:75%"></div></div><div><span class="num" dir="ltr" style="unicode-bidi:isolate">692</span></div></div></div>
+  <div class="callout"><b>الصورة:</b> الأيام الخمسة الأولى كانت ثابتة بين 764 و785. من 3 ديسمبر بدأ الانخفاض ويتعمّق يومًا بعد يوم: 729 ثم 707 ثم 692 (اليوم حتى العصر).</div>
+
+  <h2>الخلاصة في ثلاث نقاط</h2>
+  <ul class="tight">
+    <li><b>الانخفاض كله من حجم الطلبات، لا من الأسعار.</b> داخل كل شريحة قيمة بقي المتوسط كما هو (الفرق <span class="num" dir="ltr" style="unicode-bidi:isolate">−0.1</span> ريال). ما تغيّر هو <b>عدد الطلبات الكبيرة</b>.</li>
+    <li><b>طلبات 1000 ريال فأكثر انخفضت من 17% إلى 12%</b> (أثرها <span class="num" dir="ltr" style="unicode-bidi:isolate">−32</span>)، و<b>الطلبات الأقل من 500 ريال ارتفعت من 24% إلى 31%</b> (أثرها <span class="num" dir="ltr" style="unicode-bidi:isolate">−29</span>).</li>
+    <li><b>العملاء يشترون أحجامًا أصغر من المنتج نفسه:</b> الذبائح الطازجة من 1,007 إلى 796، والبوكسات الأخرى من 763 إلى 658، وبوكس «5 أو 8 أو 14 كيلو» من 625 إلى 531. والانخفاض أكبر في التطبيق والطلبات اليدوية.</li>
+  </ul>
+</section>
+
+<section class="page p2">
+  <h2>1) أين ذهب المتوسط؟ شرائح قيمة الطلب</h2>
+  <table>
+    <tr><th>شريحة قيمة الطلب</th><th class="n">حصتها في الفترة 1</th><th class="n">حصتها في الفترة 2</th><th class="n">متوسطها في الفترة 1</th><th class="n">متوسطها في الفترة 2</th><th class="n">أثرها على المتوسط</th></tr>
+    <tr><td>أقل من 500</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">24%</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">31%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">392</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">389</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−29</span></td></tr>
+    <tr><td>500–799</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">36%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">35%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">645</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">644</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">+1</span></td></tr>
+    <tr><td>800–999</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">23%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">22%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">893</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">891</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−2</span></td></tr>
+    <tr><td>1000 فأكثر</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">17%</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">12%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">1,434</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">1,444</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−32</span></td></tr>
+    <tr><td><b>الإجمالي</b></td><td colspan="4">تغيّر حصص الشرائح <span class="num" dir="ltr" style="unicode-bidi:isolate">−62.5</span> · تغيّر المتوسط داخل الشرائح <span class="num" dir="ltr" style="unicode-bidi:isolate">−0.1</span></td><td class="n neg"><b><span class="num" dir="ltr" style="unicode-bidi:isolate">−63</span></b></td></tr>
+  </table>
+  <p class="muted">الطريقة: أثر كل شريحة = تغيّر حصتها × (متوسطها − المتوسط العام للفترة 1) + تغيّر متوسطها × حصتها. نمو شريحة رخيصة يظهر بإشارة سالبة، ومجموع الآثار يساوي الانخفاض الكلي.</p>
+
+  <h2>2) المنتجات: ماذا تغيّر في كل نوع؟</h2>
+  <table>
+    <tr><th>نوع الطلب</th><th class="n">حصته في الفترة 1</th><th class="n">حصته في الفترة 2</th><th class="n">متوسطه في الفترة 1</th><th class="n">متوسطه في الفترة 2</th><th class="n">أثره</th></tr>
+    <tr><td>ذبائح وأنصاف طازجة (حري، جذع، سواكني…)</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">13%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">11%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">1007</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">796</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−27</span></td></tr><tr><td>بوكسات أخرى (كبير/صغير/مشاوي)</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">14%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">14%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">763</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">658</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−15</span></td></tr><tr><td>حاشي وعجل</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">12%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">17%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">711</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">645</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−14</span></td></tr><tr><td>«خروف الجوهر»</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">15%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">16%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">592</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">551</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−9</span></td></tr><tr><td>«مع الرز» ومفطح</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">4%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">5%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">671</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">542</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−9</span></td></tr><tr><td>بوكس «5 أو 8 أو 14 كيلو»</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">16%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">13%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">625</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">531</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−7</span></td></tr><tr><td>«بوكسين 6+6»</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">11%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">8%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">914</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">968</span></td><td class="n "><span class="num" dir="ltr" style="unicode-bidi:isolate">+0</span></td></tr><tr><td>سلة متنوعة (أكثر من نوع)</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">14%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">14%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">938</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">1069</span></td><td class="n pos"><span class="num" dir="ltr" style="unicode-bidi:isolate">+19</span></td></tr>
+  </table>
+  <p><b>داخل كل نوع تقريبًا يشتري العميل حجمًا أصغر</b> (مجموع هذا الأثر <span class="num" dir="ltr" style="unicode-bidi:isolate">−53</span>): الذبائح الطازجة <span class="num" dir="ltr" style="unicode-bidi:isolate">−27</span>، والبوكسات الأخرى <span class="num" dir="ltr" style="unicode-bidi:isolate">−15</span>، والحاشي والعجل <span class="num" dir="ltr" style="unicode-bidi:isolate">−14</span>، و«الجوهر» <span class="num" dir="ltr" style="unicode-bidi:isolate">−9</span>. «بوكسين 6+6» انخفضت حصته من 11% إلى 8%، لكن متوسطه ارتفع فصافي أثره صفر. هو <b>فرصة</b> لرفع المتوسط وليس سببًا للانخفاض. السلات المتنوعة خففت الانخفاض (<span class="num" dir="ltr" style="unicode-bidi:isolate">+19</span>).</p>
+
+  <h2>3) القنوات: أين حدث الانخفاض؟</h2>
+  <table>
+    <tr><th>القناة</th><th class="n">حصتها في الفترة 1</th><th class="n">حصتها في الفترة 2</th><th class="n">متوسطها في الفترة 1</th><th class="n">متوسطها في الفترة 2</th><th class="n">أثرها على المتوسط</th></tr>
+    <tr><td>التطبيق</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">25%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">25%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">778</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">685</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−23</span></td></tr><tr><td>الطلبات اليدوية (لوحة التحكم)</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">20%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">24%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">721</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">647</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−20</span></td></tr><tr><td>قناة API</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">28%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">24%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">824</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">773</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−14</span></td></tr><tr><td>الموقع</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">27%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">26%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">771</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">744</span></td><td class="n neg"><span class="num" dir="ltr" style="unicode-bidi:isolate">−7</span></td></tr>
+  </table>
+  <p>الانخفاض حدث في كل القنوات. أكبره في <b>التطبيق</b> (<span class="num" dir="ltr" style="unicode-bidi:isolate">−23</span>: 778 ← 685)، ثم <b>الطلبات اليدوية</b> (<span class="num" dir="ltr" style="unicode-bidi:isolate">−19</span>: 721 ← 647)، ثم قناة <b>API</b> (<span class="num" dir="ltr" style="unicode-bidi:isolate">−14</span>: 824 ← 773)، ثم <b>الموقع</b> (<span class="num" dir="ltr" style="unicode-bidi:isolate">−7</span>: 771 ← 744).</p>
+</section>
+
+<section class="page">
+  <h2>4) ما لم يتغيّر (ليس سببًا للانخفاض)</h2>
+  <table>
+    <tr><th>المؤشر</th><th class="n">الفترة 1</th><th class="n">الفترة 2</th><th>الحكم</th></tr>
+    <tr><td>نسبة الإلغاء (ملغي + بانتظار الدفع)</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">10.5%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">10.6%</span></td><td class="ok">ثابتة — ليست سبب الانخفاض</td></tr>
+    <tr><td>طلبات فيها منتج واحد فقط</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">80%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">79%</span></td><td class="ok">ثابتة</td></tr>
+    <tr><td>طلبات فيها إضافة (مفروم، كبدة، برجر، مشكل)</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">18%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">21%</span></td><td class="ok">ارتفعت قليلًا</td></tr>
+    <tr><td>حسابات جديدة بين المشترين</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">16%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">17%</span></td><td class="ok">ثابتة</td></tr>
+    <tr><td>الأسعار داخل كل شريحة قيمة</td><td colspan="2" class="n">الفرق <span class="num" dir="ltr" style="unicode-bidi:isolate">−0.1</span> ريال</td><td class="ok">لم تتغير</td></tr>
+  </table>
+  <div class="callout"><b>تصحيح للتقرير السابق:</b> الإلغاء ليس سببًا جديدًا للانخفاض، فنسبته نفسها في الفترتين. لكنه <b>تسرّب دائم كبير</b>: 110 طلبات ملغاة في الفترة 1 بقيمة <span class="num" dir="ltr" style="unicode-bidi:isolate">93,040</span> ريال، منها 45 طلبًا قيمة كل منها 800 ريال فأكثر (<span class="num" dir="ltr" style="unicode-bidi:isolate">56,856</span> ريال). ثلثا الملغي طلبات يدوية بدفع «بانتظار التحويل». معالجته ترفع المتوسط (<span class="num" dir="ltr" style="unicode-bidi:isolate">714</span> ← نحو <span class="num" dir="ltr" style="unicode-bidi:isolate">732</span>) حتى لو لم يكن سبب هذا الانخفاض تحديدًا.</div>
+
+  <h2>الأسباب مرتبة حسب الأثر</h2>
+  <ol class="tight" style="padding-right:18px">
+    <li><b>قلة الطلبات الكبيرة (1000 ريال فأكثر)</b>: من 17% إلى 12% (<span class="num" dir="ltr" style="unicode-bidi:isolate">−32</span>).</li>
+    <li><b>زيادة الطلبات الصغيرة (أقل من 500 ريال)</b>: من 24% إلى 31% (<span class="num" dir="ltr" style="unicode-bidi:isolate">−29</span>).</li>
+    <li><b>أحجام أصغر داخل المنتج نفسه</b>: الذبائح الطازجة <span class="num" dir="ltr" style="unicode-bidi:isolate">−27</span>، والبوكسات الأخرى <span class="num" dir="ltr" style="unicode-bidi:isolate">−15</span>، والحاشي والعجل <span class="num" dir="ltr" style="unicode-bidi:isolate">−14</span>، و«الجوهر» <span class="num" dir="ltr" style="unicode-bidi:isolate">−9</span>.</li>
+    <li><b>انخفاض المتوسط في التطبيق والطلبات اليدوية</b>: <span class="num" dir="ltr" style="unicode-bidi:isolate">−23</span> و<span class="num" dir="ltr" style="unicode-bidi:isolate">−19</span>، ثم قناة API <span class="num" dir="ltr" style="unicode-bidi:isolate">−14</span>.</li>
+    <li><b>تسرّب الإلغاء الدائم</b> (ليس سببًا جديدًا): نحو 10.5% من الطلبات، ثلثاها طلبات يدوية كبيرة.</li>
+  </ol>
+  <p class="muted" style="font-size:8.6pt">الأسباب 1–4 تصف الظاهرة نفسها، أي طلبات أصغر، من زوايا مختلفة: الشريحة والمنتج والقناة. كل زاوية تفسّر الانخفاض كاملًا (−63)، لذلك لا تُجمع أرقامها.</p>
+
+  <h2>لماذا يحدث هذا الآن؟ (تفسير مرجّح يحتاج تأكيدًا)</h2>
+  <ul class="tight">
+    <li><b>انتهاء أثر الرواتب:</b> الفترة 1 تشمل بداية الشهر (30 نوفمبر–2 ديسمبر)، والفترة 2 هي منتصف الأسبوع الأول من الشهر. العملاء يشترون أحجامًا أصغر كلما ابتعدوا عن يوم الراتب.</li>
+    <li><b>نهاية الأسبوع (الخميس والجمعة):</b> المتوسط كان أضعف في أيام الجمعة السابقة أيضًا (20 و27 نوفمبر: 691 و736).</li>
+    <li><b>لم تُراجَع</b> الحملات الإعلانية وتغييرات الواجهة والمخزون في هذه الفترة. قد يفسّر أحدها تراجع «بوكسين» والذبائح الكبيرة.</li>
+  </ul>
+</section>
+
+<section class="page">
+  <h2>الحلول المرتبطة بكل سبب</h2>
+  <table>
+    <tr><th>السبب</th><th>الحل العملي</th><th>المسؤول</th><th>متى</th></tr>
+    <tr><td>قلة الطلبات الكبيرة</td><td>عرض «بوكسين 6+6» و«الذبيحة الكاملة» في أول الرئيسية والتطبيق وكل قسم، وحملة واتساب لعملاء الطلبات الكبيرة السابقين</td><td>التسويق ومدير المتجر</td><td>اليوم</td></tr>
+    <tr><td>أحجام أصغر من الذبائح</td><td>إظهار سعر الكيلو تحت كل حجم، وعبارة «الأنسب لـ X أشخاص»، وجعل الحجم المتوسط أو الكبير هو المحدد مسبقًا</td><td>مدير المتجر</td><td>اليوم</td></tr>
+    <tr><td>فرصة: «بوكسين 6+6» (حصته من 11% إلى 8%)</td><td>نافذة ترقية في صفحة البوكس الواحد وفي السلة: «أضف البوكس الثاني ووفّر»</td><td>مدير المتجر</td><td>خلال 3 أيام</td></tr>
+    <tr><td>أحجام أصغر في البوكسات «5/8/14»</td><td>الحجم الافتراضي 8 كيلو بدل الأصغر</td><td>مدير المتجر</td><td>اليوم</td></tr>
+    <tr><td>انخفاض التطبيق</td><td>تطبيق التغييرات السابقة في التطبيق أولًا، مع قسم «أكمل وليمتك» للإضافات</td><td>مدير المتجر / المطور</td><td>خلال 3 أيام</td></tr>
+    <tr><td>انخفاض الطلبات اليدوية</td><td>نص بيع موحّد: اقتراح الحجم الأكبر وإضافة واحدة قبل التأكيد، وعرض ترقية «الجوهر»</td><td>مشرف خدمة العملاء</td><td>اليوم</td></tr>
+    <tr><td>تسرّب الإلغاء</td><td>لا يُنشأ طلب يدوي من 800 ريال فأكثر دون رابط دفع أو عربون، وتسجيل سبب كل إلغاء</td><td>مشرف خدمة العملاء</td><td>اليوم</td></tr>
+    <tr><td>انتهاء أثر الرواتب</td><td>هدية للطلبات من 850 ريالًا فأكثر في الأيام العادية، وتركيز الإعلانات الكبيرة في أيام الرواتب (25–27 وبداية الشهر)</td><td>التسويق</td><td>هذا الأسبوع</td></tr>
+  </table>
+
+  <h2 style="margin-top:10px">مؤشرات المتابعة اليومية</h2>
+  <table>
+    <tr><th>المؤشر</th><th class="n">الفترة 1</th><th class="n">الفترة 2</th><th class="n">الهدف</th></tr>
+    <tr><td>متوسط الطلب</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">777</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">714</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">800</span> أسبوعيًا، ولا يقل يوم عن <span class="num" dir="ltr" style="unicode-bidi:isolate">760</span></td></tr>
+    <tr><td>طلبات 1000 ريال فأكثر</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">17%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">12%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">17%</span> فأكثر</td></tr>
+    <tr><td>طلبات أقل من 500 ريال</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">24%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">31%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">24%</span> أو أقل</td></tr>
+    <tr><td>حصة «بوكسين 6+6»</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">11%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">8%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">12%</span> فأكثر</td></tr>
+    <tr><td>متوسط طلب الذبائح الطازجة</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">1,007</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">796</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">950</span> فأكثر</td></tr>
+    <tr><td>نسبة الإلغاء</td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">10.5%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">10.6%</span></td><td class="n"><span class="num" dir="ltr" style="unicode-bidi:isolate">6%</span> أو أقل</td></tr>
+  </table>
+
+  <div class="foot"><b>المنهجية:</b>
+    <ul class="tight" style="margin:2px 0 6px">
+      <li><b>متوسط الطلب</b> = مجموع قيم الطلبات المؤهلة ÷ عددها. الطلبات المؤهلة تستبعد الملغي وبانتظار الدفع وطلب عرض السعر، وتشمل المؤكدة بانتظار المراجعة. سُحبت 1,439 طلبًا كاملة دون تكرار.</li>
+      <li><b>متوسط تقرير سلة</b> للفترتين: 780 و717 (يحتسب الطلبات المكتملة فقط).</li>
+      <li><b>التفكيك</b> بطريقة المزيج والقيمة المتماثلة على فئات لا تتداخل.</li>
+      <li><b>يوم 5 ديسمبر</b> جزئي (55 طلبًا حتى 15:38)، ووزنه 15% من الفترة 2. دونه يصبح متوسط الفترة 2: 719.</li>
+    </ul>
+    <b>غير متاح:</b> سبب الإلغاء، والوزن المختار لكل طلب، وسجل الحملات وتغييرات الواجهة والمخزون، وتكلفة أودو، وكلارتي.</div>
+</section>
+</body></html>
