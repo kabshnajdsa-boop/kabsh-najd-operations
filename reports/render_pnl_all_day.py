@@ -23,7 +23,7 @@ def load(co):
     adsrc=adsv.pop('_source',None) if adsv else None; ads=sum(adsv.values()) if adsv else None
     _net=f(d["amounts"]["net revenue"]); _cogs=alraqi_cost(DAY,_net,pn["تكلفة البضاعة"]) if co=="alraqi" else pn["تكلفة البضاعة"]
     r=dict(ok=True,state=d["state"],net=_net,cogs=_cogs,inst=pn["رسوم التقسيط"] or 0,deliv=pn["الشحن"] or 0,orders=d["summary"].get("الطلبات المؤهلة"),
-        wa=wa,wa_note=wa_note,op=OP[co],ads=ads,adsv=adsv,adsrc=adsrc,src_orders=(d['summary'].get('source order count') if any(('order_items_missing' in str(g) or 'invoice_not_yet_issued' in str(g)) for g in (d.get('source_gaps') or [])) else None),gaps=d.get("source_gaps") or [])
+        wa=wa,wa_note=wa_note,op=OP[co],ads=ads,adsv=adsv,adsrc=adsrc,excl_orders=len({str(g).split(':')[-1] for g in (d.get('source_gaps') or []) if str(g).startswith(('order_items_missing','invoice_not_yet_issued','approved_product_cost_missing'))}),src_orders=(d['summary'].get('source order count') if any(('order_items_missing' in str(g) or 'invoice_not_yet_issued' in str(g)) for g in (d.get('source_gaps') or [])) else None),gaps=d.get("source_gaps") or [])
     if wa is None: r["ok_wa"]=False
     return r
 D={co:load(co) for co in NAME}
@@ -85,7 +85,7 @@ def stat(c):
 notes=[f"اليوم: {DAY_AR} بتوقيت الرياض. المصدر: تقارير جود اليومية (finance.pnl.daily + whatsapp.campaigns.daily).",
  "حالة المصادر: "+"، ".join(f"{NAME[c]}: {stat(c)}" for c in NAME)+".",
  "كبش نجد: مصاريف تشغيل 14,576 (تقدير معتمد)؛ الراقي وحلالنا بلا تشغيل، فالمقارنة غير متكافئة في هذا البند. واتساب بسعر 0.25 على الرسائل الواصلة لكل المتاجر."+(" الإعلانات من اتصال جود المباشر بالمنصات (joud-direct-marketing-v1)، الدولار × 3.75." if any((D[c] or {}).get("adsrc") for c in NAME) else " إعلانات كبش نجد من تقريرك المرسل.")+"",
- (("طلبات مستبعدة من التقرير لنقص بيانات الفاتورة/التكلفة (الإيراد والتكلفة أقل من الواقع): "+"، ".join(f"{NAME[c]} {D[c]['src_orders']-D[c]['orders']} من {D[c]['src_orders']}" for c in NAME if D[c] and D[c].get("src_orders") and D[c]["orders"] is not None and D[c]["src_orders"]-D[c]["orders"]>=2)+".") if any(D[c] and D[c].get("src_orders") and D[c]["orders"] is not None and D[c]["src_orders"]-D[c]["orders"]>=2 for c in NAME) else ""),
+ (("طلبات مستبعدة من التقرير لنقص بيانات الفاتورة/التكلفة (الإيراد والتكلفة أقل من الواقع): "+"، ".join(f"{NAME[c]} {D[c]['excl_orders']} من {D[c]['src_orders']}" for c in NAME if D[c] and D[c].get("src_orders") and D[c]["orders"] is not None and D[c]["excl_orders"]>=1)+".") if any(D[c] and D[c].get("src_orders") and D[c]["orders"] is not None and D[c]["excl_orders"]>=1 for c in NAME) else ""),
  "القيم غير المتاحة لا تُعدّ أصفارًا. * = إجمالي لا يشمل متجرًا واحدًا أو أكثر.","تقرير إداري تقديري وليس إقفالًا محاسبيًا."]
 nh="".join(f"<p>{n}</p>" for n in notes)
 H=lambda title:f'<div class="hd"><div><h1>{title}</h1><h2>كبش نجد + الراقي + حلالنا — {DAY_AR}</h2><p>{stamp}</p></div><div style="display:flex">{logos}</div></div>'
