@@ -111,3 +111,5 @@ sm = (f'<html><head><meta charset="utf-8"><style>{css(t)}</style></head><body>{h
 os.makedirs("/tmp/pnl_html", exist_ok=True)
 open(f"/tmp/pnl_html/period_{CO}.html", "w").write(main); open(f"/tmp/pnl_html/period_{CO}_summary.html", "w").write(sm)
 print(CO, {k: (round(v, 2) if isinstance(v, float) else v) for k, v in T.items() if k not in ("partial",)}, "partial:", T["partial"])
+json.dump(dict(ok=True, state=("partial" if T["partial"] else "complete"), net=T["net"], cogs=T["cogs"], inst=T["inst"], deliv=T["deliv"], orders=T["orders"], wa=T["wa"], wa_note="", op=T["op"],
+               ads=T["adst"], adsv=dict(T["ads"]), adsrc="joud", excl_orders=T["excl"], src_orders=T["src_orders"]), open(SCR + f"period_{CO}_{START}_{END}.json", "w"))
