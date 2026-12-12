@@ -23,7 +23,7 @@ def load(co):
     adsrc=adsv.pop('_source',None) if adsv else None; ads=sum(adsv.values()) if adsv else None
     _net=f(d["amounts"]["net revenue"]); _cogs=alraqi_cost(DAY,_net,pn["تكلفة البضاعة"]) if co=="alraqi" else pn["تكلفة البضاعة"]
     r=dict(ok=True,state=d["state"],net=_net,cogs=_cogs,inst=pn["رسوم التقسيط"] or 0,deliv=pn["الشحن"] or 0,orders=d["summary"].get("الطلبات المؤهلة"),
-        wa=wa,wa_note=wa_note,op=OP[co],ads=ads,adsv=adsv,adsrc=adsrc,excl_orders=len({str(g).split(':')[-1] for g in (d.get('source_gaps') or []) if str(g).startswith(('order_items_missing','invoice_not_yet_issued','approved_product_cost_missing'))}),src_orders=(d['summary'].get('source order count') if any(('order_items_missing' in str(g) or 'invoice_not_yet_issued' in str(g)) for g in (d.get('source_gaps') or [])) else None),gaps=d.get("source_gaps") or [])
+        wa=wa,wa_note=wa_note,op=OP[co],ads=ads,adsv=adsv,adsrc=adsrc,excl_orders=((d.get('orders_excluded') or {}).get('source_minus_eligible') if any(str(g).startswith(('order_items_missing','invoice_not_yet_issued','invoice_missing')) for g in (d.get('source_gaps') or [])) and (d.get('orders_excluded') or {}).get('source_minus_eligible') is not None else len({str(g).split(':')[-1] for g in (d.get('source_gaps') or []) if str(g).startswith(('order_items_missing','invoice_not_yet_issued','approved_product_cost_missing'))})),src_orders=(d['summary'].get('source order count') if any(('order_items_missing' in str(g) or 'invoice_not_yet_issued' in str(g) or 'invoice_missing' in str(g)) for g in (d.get('source_gaps') or [])) else None),gaps=d.get("source_gaps") or [])
     if wa is None: r["ok_wa"]=False
     return r
 D={co:load(co) for co in NAME}
