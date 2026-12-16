@@ -1,0 +1,62 @@
+{
+  "brand_id": "kabsh",
+  "name_ar": "كبش نجد",
+  "name_en": "Kabsh Najd",
+  "domain": "kabshnajd.com",
+  "languages": ["ar"],
+  "identity_version": "3.0 (اعتماد مستمر، آخر توجيه مثبت في سجل المرجع 02_KABSH_NAJD)",
+  "colors": {
+    "primary_red": { "hex": "#9A2021", "rgb": [154, 32, 33], "use": "الشعار، العناوين، الأزرار، المساحات البارزة" },
+    "base_cream": { "hex": "#FFF7E8", "rgb": [255, 247, 232], "use": "الخلفية الأساسية للأعمال الجديدة" },
+    "logo_yellow": { "hex": "#EBDB7E", "use": "محفوظ داخل الشعار فقط؛ لا يستخدم خلفية أساسية" },
+    "white": { "hex": "#FFFFFF", "use": "مساحة مساندة للقراءة والمطبوعات" },
+    "drawing_details": { "use": "الأسود ودرجات القرون الأصلية داخل ملف الشعار؛ لا تعاد صياغتها" }
+  },
+  "colors_not_default": {
+    "note": "قيم قديمة وردت في مراجع أقدم؛ لا تستخدم كبديل افتراضي ما لم يصدر توجيه أحدث.",
+    "values": ["#F8E0A8", "#ECDBB8", "#FBF4E6"]
+  },
+  "typography": {
+    "arabic_and_latin_and_numbers": "Estedad v8.5",
+    "weights": { "Regular": 400, "Medium": 500, "Bold": 700, "Black": 900 },
+    "direction": "RTL للعربية",
+    "bundled_font_files": [
+      "kabsh-najd-studio/skills/kabsh-najd-studio/assets/estedad/Estedad-Regular.ttf",
+      "kabsh-najd-studio/skills/kabsh-najd-studio/assets/estedad/Estedad-Medium.ttf",
+      "kabsh-najd-studio/skills/kabsh-najd-studio/assets/estedad/Estedad-Bold.ttf",
+      "kabsh-najd-studio/skills/kabsh-najd-studio/assets/estedad/Estedad-Black.ttf"
+    ],
+    "conflict_note": "تقرير الهوية (kabsh-najd-report) ما زال يذكر Tajawal وInter. المرجع الأحدث وتعليمات الاستوديو تعتمد Estedad حصريًا للنصوص الجديدة."
+  },
+  "logo": {
+    "versions": ["vertical", "horizontal"],
+    "rules": [
+      "استخدم الشعار الأصلي دون إعادة رسم أو تحويل إلى لون واحد",
+      "لا تمدّد الشعار أو تضغطه أو تدوّره أو تقص القرون والاسم",
+      "احتفظ بالخلفية الشفافة والحدود البيضاء الأصلية",
+      "الأفقي: الرأس على اليمين والاسم على اليسار"
+    ],
+    "clear_space_hint": { "vertical": "35 مم / 140 بكسل", "horizontal": "60 مم / 240 بكسل" },
+    "official_files_library_ids": {
+      "Kabsh_Najd_Logo_Horizontal_Print_120mm_RGB.pdf": "libfile_1e6c0a728824819185917b8b3fee128a",
+      "Kabsh_Najd_Logo_Print_160mm_RGB.pdf": "libfile_4180566d6aa48191b44f5a790f89ece8",
+      "logo big size 3(4).png": "libfile_b2965dfea9d481918e627755227981c5"
+    },
+    "local_file_status": "ملفات الشعار الرسمية غير موجودة في المستودع؛ تُحمّل من المكتبة بالمعرفات أعلاه قبل الإنتاج. logo.png المحلي داخل kabsh-najd-report غير مؤكد كنسخة 3.0."
+  },
+  "najdi_ornaments": {
+    "style": "نجدي: مثلثات ودرجات متتابعة ومعينات",
+    "use": "شريط أو تفصيل مساند بعيدًا عن مساحة الشعار والنص وصورة المنتج",
+    "vector_files": ["assets/najdi_triangles.svg", "assets/najdi_steps.svg", "assets/najdi_diamonds.svg"],
+    "local_file_status": "غير موجودة في المستودع؛ مصدرها حزمة الهوية في المكتبة"
+  },
+  "imagery": {
+    "meat_photos": "صور حقيقية للمنتج، فريش، لون طبيعي فاتح ودهون قليلة؛ لا توليد لحوم بديلة",
+    "no_text_or_logos_in_generated_visuals": true
+  },
+  "sources": [
+    "joud-design-studio / kabsh-najd-knowledge/02_KABSH_NAJD.txt (قسم الألوان والخط والشعار، اعتماد 3.0)",
+    "kabsh-najd-studio/SKILL.md (Estedad)",
+    "kabsh-najd-video-prompts/references/kabsh-najd-video-rules.md (ألوان شاشة الختام)"
+  ]
+}
